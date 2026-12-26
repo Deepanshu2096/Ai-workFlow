@@ -1,0 +1,39 @@
+{
+  "id": "example_summarize",
+  "version": "1.0",
+  "description": "Summarize a block of text using GPT-4o-mini",
+  "entry_node": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "input",
+      "label": "Input",
+      "config": {}
+    },
+    {
+      "id": "summarize",
+      "type": "llm",
+      "label": "Summarize Text",
+      "config": {
+        "input_key": "text",
+        "output_key": "summary",
+        "prompt_template": "Summarize the following in 2-3 sentences:\n\n{{input}}",
+        "model": "gpt-4o-mini",
+        "temperature": 0.2,
+        "system_prompt": "You are a precise summarization assistant."
+      }
+    },
+    {
+      "id": "done",
+      "type": "output",
+      "label": "Output",
+      "config": {
+        "input_keys": ["summary"]
+      }
+    }
+  ],
+  "edges": [
+    { "source": "start",     "target": "summarize" },
+    { "source": "summarize", "target": "done" }
+  ]
+}

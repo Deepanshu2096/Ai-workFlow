@@ -1,0 +1,63 @@
+{
+  "id": "example_conditional",
+  "version": "1.0",
+  "description": "Route short vs long text to different LLM prompts",
+  "entry_node": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "input",
+      "label": "Input",
+      "config": {}
+    },
+    {
+      "id": "length_check",
+      "type": "condition",
+      "label": "Is text long?",
+      "config": {
+        "input_key":    "text",
+        "operator":     "gt",
+        "threshold":    200,
+        "true_branch":  "deep_summary",
+        "false_branch": "quick_summary"
+      }
+    },
+    {
+      "id": "deep_summary",
+      "type": "llm",
+      "label": "Deep Summarize",
+      "config": {
+        "input_key":       "text",
+        "output_key":      "summary",
+        "prompt_template": "This is a long text. Give a structured summary with bullet points:\n\n{{input}}",
+        "model":           "gpt-4o-mini",
+        "temperature":     0.2
+      }
+    },
+    {
+      "id": "quick_summary",
+      "type": "llm",
+      "label": "Quick Summarize",
+      "config": {
+        "input_key":       "text",
+        "output_key":      "summary",
+        "prompt_template": "Summarize in one sentence: {{input}}",
+        "model":           "gpt-4o-mini",
+        "temperature":     0.0
+      }
+    },
+    {
+      "id": "done",
+      "type": "output",
+      "label": "Output",
+      "config": {
+        "input_keys": ["summary"]
+      }
+    }
+  ],
+  "edges": [
+    { "source": "start",        "target": "length_check" },
+    { "source": "deep_summary", "target": "done" },
+    { "source": "quick_summary","target": "done" }
+  ]
+}
